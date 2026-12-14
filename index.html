@@ -230,6 +230,16 @@
     /* Restore the icon-based Skills grid. */
     .skills-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 18px; }
     @media (max-width: 600px) { .skills-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); } }
+      .social-links { flex-wrap: wrap; gap: 12px 24px; }
+    .hero-links { margin: 24px auto 0; text-shadow: 0 1px 5px #000; }
+    .hero-links a { font-weight: 600; font-size: 1rem; }
+    .social-links a:hover { text-decoration: underline; }
+    .publication-card + .publication-card { margin-top: 24px; }
+    .publication-card { background: #fff; border-color: #dce5df; box-shadow: none; }
+    .project-video-container video { object-fit: contain; background: #111; }
+    @media (max-width: 600px) {
+      .project-media-row-triple .project-video-container:nth-child(2) { display: flex; }
+    }
   </style>
 </head>
 <body>
@@ -251,8 +261,14 @@
       <source src="src/background%20video/background.mp4" type="video/mp4" />
     </video>
     <div class="hero-content" data-aos="fade-up">
-      <h1>Hi, I am <span class="highlight">Akhil</span>, Robotics Graduate</h1>
-      <a href="mailto:ajosh055@ucr.edu" class="btn">Let's Talk!</a>
+      <h1><span class="highlight">Akhil Joshi</span><br>Robotics Engineer</h1>
+      <a href="#projects" class="btn">View project demos</a>
+      <div class="social-links hero-links">
+        <a href="https://linkedin.com/in/akhiljoshi255">LinkedIn</a>
+        <a href="https://github.com/akhiljoshi7060">GitHub</a>
+        <a href="https://arxiv.org/abs/2606.08341">arXiv</a>
+        <a href="mailto:akhiljoshi436@gmail.com">Email me</a>
+      </div>
     </div>
   </section>
 
@@ -448,7 +464,14 @@
   <section id="publications" class="publications">
     <div class="container">
       <h2 class="section-title" data-aos="fade-up">Publications</h2>
-      <article class="publication-card" data-aos="fade-up">
+      <article class="publication-card">
+          <p class="publication-type">ARXIV PREPRINT · 2026</p>
+          <h3>Uncertainty-Aware Action Segmentation for Human-to-Robot Assembly Teleoperation</h3>
+          <p class="publication-authors">Fnu Heman, Yixuan Wang, Kolin Xu, Conner Wallace, John Dang, <strong>Akhil Joshi</strong>, Vignesh Thondikulam, Jun Sheng, Pinhas Ben-Tzvi, and Mingyu Cai</p>
+          <p class="publication-summary">We studied how human assembly demonstrations can help identify when one action ends and the next begins during robot teleoperation.</p>
+          <a class="project-link" href="https://arxiv.org/abs/2606.08341">Read on arXiv</a>
+        </article>
+        <article class="publication-card" data-aos="fade-up">
         <p class="publication-type">JOURNAL ARTICLE · 2023</p>
         <h3>Fire Fighting Robot</h3>
         <p class="publication-authors">Sidharth Thangaraja, Pavan R, Avinash V, Ankur Karn, Akhil Joshi, Prabandh Battu, G Sadashiv Shri Ram, and Rallapalli Dinesh Sai</p>
@@ -468,12 +491,12 @@
         <div class="project-card" data-aos="fade-up">
           <div class="project-media-row-triple">
             <div class="project-video-container">
-              <video autoplay loop muted playsinline poster="src/images/obstacle.jpg">
+              <video controls preload="none" playsinline poster="src/images/obstacle.jpg">
                 <source src="src/videos/obstacle.mp4" type="video/mp4" />
               </video>
             </div>
             <div class="project-video-container">
-              <video autoplay loop muted playsinline poster="src/images/obstacle.jpg">
+              <video controls preload="none" playsinline poster="src/images/obstacle.jpg">
                 <source src="src/videos/obstacle_1.mp4" type="video/mp4" />
               </video>
             </div>
@@ -501,7 +524,7 @@
         <div class="project-card" data-aos="fade-up">
           <div class="project-media-row">
             <div class="project-video-container">
-              <video autoplay loop muted playsinline poster="src/images/litter.jpg">
+              <video controls preload="none" playsinline poster="src/images/litter.png">
                 <source src="src/videos/Litter.mp4" type="video/mp4" />
               </video>
             </div>
@@ -528,7 +551,7 @@
         <div class="project-card" data-aos="fade-up">
           <div class="project-media-row">
             <div class="project-video-container">
-              <video autoplay loop muted playsinline poster="src/images/self.jpg">
+              <video controls preload="none" playsinline poster="src/images/self.jpg">
                 <source src="src/videos/Self-checkout.mp4" type="video/mp4" />
               </video>
             </div>
@@ -555,7 +578,7 @@
         <div class="project-card" data-aos="fade-up">
           <div class="project-media-row">
             <div class="project-video-container">
-              <video autoplay loop muted playsinline poster="src/images/lane_detection.jpg">
+              <video controls preload="none" playsinline poster="src/images/lane_detection.jpg">
                 <source src="src/videos/Lane.mp4" type="video/mp4" />
               </video>
             </div>
@@ -582,7 +605,7 @@
         <div class="project-card" data-aos="fade-up">
           <div class="project-media-row">
             <div class="project-video-container">
-              <video autoplay loop muted playsinline poster="src/images/fire.jpg">
+              <video controls preload="none" playsinline poster="src/images/fire.jpg">
                 <source src="src/videos/fire.mp4" type="video/mp4" />
               </video>
             </div>
@@ -613,9 +636,10 @@
   <footer class="footer">
     <div class="container">
       <div class="social-links">
-        <a href="https://www.linkedin.com/in/akhiljoshi255" target="_blank">LinkedIn</a>
+        <a href="https://linkedin.com/in/akhiljoshi255" target="_blank">LinkedIn</a>
         <a href="https://github.com/akhiljoshi7060" target="_blank">GitHub</a>
-        <a href="mailto:ajosh055@ucr.edu">Email</a>
+        <a href="mailto:ajosh055@ucr.edu">UCR email</a>
+        <a href="mailto:akhiljoshi436@gmail.com">akhiljoshi436@gmail.com</a>
       </div>
       <p>© <span id="year"></span> Akhil Joshi. All rights reserved.</p>
     </div>
