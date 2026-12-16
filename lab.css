@@ -210,6 +210,15 @@ body:has(dialog[open]){overflow:hidden}
   .contact{font-size:14px;column-gap:6px;justify-content:space-between}
 }
 
-#graduation{width:100%;margin:0;text-align:center}
+#graduation{order:0;width:100%;margin:0;text-align:center}
 #graduation video{display:block;width:100%;height:auto;max-height:none;cursor:auto}
 #graduation figcaption{margin-top:8px;font-size:14px}
+
+.lab-pan{grid-column:1/-1;overflow:hidden;border-radius:3px;cursor:zoom-in;aspect-ratio:2/1}
+.lab-pan img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;transform-origin:65% 46%}
+@media (prefers-reduced-motion:no-preference){
+  .lab-pan img{animation:lab-pan 2s ease-in-out infinite alternate}
+  .lab-pan:is(:hover,:focus) img{animation-play-state:paused}
+}
+@keyframes lab-pan{from{transform:scale(1)}to{transform:scale(1.24) translateX(-3%)}}
+#workshop{width:100%;height:auto;cursor:auto;border-radius:3px}

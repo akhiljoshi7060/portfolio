@@ -17,7 +17,7 @@ function keepLooping(video) {
   start(video);
 }
 function startAll() {
-  document.querySelectorAll('video:not(#graduation video)').forEach(start);
+  document.querySelectorAll('video:not(#graduation video, #workshop)').forEach(start);
 }
 const visible = new IntersectionObserver(entries => {
   for (const {target: video, isIntersecting} of entries) {
@@ -30,7 +30,7 @@ const visible = new IntersectionObserver(entries => {
     start(video);
   }
 });
-for (const video of document.querySelectorAll('video:not(#graduation video)')) {
+for (const video of document.querySelectorAll('video:not(#graduation video, #workshop)')) {
   keepLooping(video);
   visible.observe(video);
 }
