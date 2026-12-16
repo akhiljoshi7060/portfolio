@@ -129,7 +129,7 @@ summary{color:var(--blue);cursor:pointer}
 #skills dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px}
 #skills dt{font-weight:700;color:#172136}
 #skills h3{margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--rule);font-size:20px;font-weight:400}
-.degree+.degree{margin-top:15px}
+
 .degree h4{font-size:16px}
 .photos{display:grid;gap:8px}
 .photos img{width:100%;height:auto;border-radius:3px}
@@ -212,7 +212,16 @@ body:has(dialog[open]){overflow:hidden}
 
 #graduation{order:0;width:100%;margin:0;text-align:center}
 #graduation video{display:block;width:100%;height:auto;max-height:none;cursor:auto}
-#graduation figcaption{margin-top:8px;font-size:14px}
+.education-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:center}
+.education-row+.education-row{margin-top:16px}
+.education-row img{width:100%;height:auto;border-radius:3px;cursor:zoom-in}
+.profile p:not(.profession){line-height:1.5;text-wrap:pretty;margin-top:12px}
+@media(max-width:670px){
+  .education-row{grid-template-columns:28% minmax(0,1fr);gap:14px}
+  .education-row .degree{flex-direction:column;align-items:flex-start}
+  .education-row .degree p{flex-basis:auto}
+  .education-row .coursework{font-size:14px}
+}
 
 .lab-pan{grid-column:1/-1;overflow:hidden;border-radius:3px;cursor:zoom-in;aspect-ratio:2/1}
 .lab-pan img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;transform-origin:65% 46%}
