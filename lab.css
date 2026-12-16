@@ -40,9 +40,9 @@ img,svg,video{display:block;max-width:100%}
 .contents{gap:8px 24px;border-block:1px solid var(--rule);padding:11px 0;margin:31px 0 0;font-size:15px}
 section{margin-top:40px}
 section:first-of-type{margin-top:28px}
-.entry{display:grid;grid-template-columns:var(--col) minmax(0,1fr);align-items:center;gap:30px}
+.entry{display:grid;grid-template-columns:var(--col) minmax(0,1fr);align-items:start;gap:30px}
 .entry+.entry{margin-top:32px}
-#riverside,#skills .entry{align-items:start}
+#skills .entry{align-items:stretch}
 .ucr-photos{display:grid;gap:12px}
 .ucr-photos figcaption{text-wrap:balance}
 .ucr-photos figure{width:min(100%,208px)}
@@ -69,7 +69,7 @@ figcaption{color:var(--muted);font-size:15px;margin-top:6px}
 #research h4{font-size:15px;margin:0}
 #research h4 span{font-weight:400;color:var(--muted)}
 #research h4+p{margin-top:3px}
-.paper-body{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+.paper-body{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
 #fire{border-top:1px solid var(--rule);padding-top:20px;margin-top:22px}
 figure img,figure video{width:100%;max-height:212px;object-fit:contain;border-radius:3px}
 figure video{background:#f2f5f8}
@@ -79,7 +79,7 @@ figure video{background:#f2f5f8}
 .build-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
 .build-photos img{height:auto;aspect-ratio:5/4;object-fit:cover}
 .build-photos figure:nth-child(2) img{object-position:50% 35%}
-#impedance,#handover{grid-template-columns:43% minmax(0,1fr)}
+
 .impedance-clips{display:grid;grid-template-columns:minmax(0,640fr) minmax(0,366fr);gap:10px;text-align:center}
 .impedance-clips video{height:auto;max-height:none}
 /* Frame the desk in the preview and keep the full camera view in the player. */
@@ -126,12 +126,12 @@ summary{color:var(--blue);cursor:pointer}
 #depthai figure span{position:relative;display:block;aspect-ratio:286/160;overflow:hidden;border-radius:3px}
 #depthai img{position:absolute;max-width:none;max-height:none;width:358%;top:-219%;left:0}
 #depthai span+span img{left:-100%}
-#skills dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px}
+#skills dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 18px;align-content:space-between}
 #skills dt{font-weight:700;color:#172136}
 #skills h3{margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--rule);font-size:20px;font-weight:400}
 
-.degree h4{font-size:16px}
-.photos{display:grid;gap:8px}
+
+.photos{display:grid;gap:8px;align-content:space-between;grid-template-columns:minmax(0,1fr)}
 .photos img{width:100%;height:auto;border-radius:3px}
 footer{border-top:1px solid var(--rule);padding-top:16px;gap:6px 20px;margin-top:38px;font-size:15px}
 footer a:last-child{margin-left:auto}
@@ -145,6 +145,11 @@ dialog::backdrop{background:#081427d9}
 #original{display:inline-block;margin-top:12px}
 body:has(dialog[open]){overflow:hidden}
 
+@media(min-width:671px) and (max-width:820px){
+  #skills dl{grid-template-columns:1fr;gap:2px;font-size:15px}
+  #skills dt:not(:first-child){margin-top:8px}
+  #skills .entry{grid-template-columns:36% minmax(0,1fr)}
+}
 @media(max-width:820px){
   :root{--col:30%}
   main{padding:28px 24px}
@@ -185,13 +190,14 @@ body:has(dialog[open]){overflow:hidden}
   .paper-body{grid-template-columns:1fr;gap:12px}
   .paper-body video{max-height:none}
   #paths video{max-height:none}
-  #skills dl{grid-template-columns:1fr;row-gap:1px}
+  #skills dl{grid-template-columns:minmax(0,1fr);row-gap:1px}
   #skills dt:not(:first-child){margin-top:10px}
   footer{flex-direction:column;align-items:flex-start}
   footer a:last-child{margin-left:0}
   figure video,figure img{max-height:330px}
   .calibration-views{grid-template-columns:1fr;gap:14px}
-  .photos{order:1;grid-template-columns:minmax(0,1fr)}
+  .photos{order:1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .photos a:first-child{grid-column:1/-1}
   #skills .entry{align-items:stretch}
   #depthai figure{width:min(100%,345px);margin:auto}
   .readout{font-size:12px}
@@ -212,7 +218,7 @@ body:has(dialog[open]){overflow:hidden}
 
 #graduation{order:0;width:100%;margin:0;text-align:center}
 #graduation video{display:block;width:100%;height:auto;max-height:none;cursor:auto}
-.education-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:center}
+.education-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:start}
 .education-row+.education-row{margin-top:16px}
 .education-row img{width:100%;height:auto;border-radius:3px;cursor:zoom-in}
 .profile p:not(.profession){line-height:1.5;text-wrap:pretty;margin-top:12px}
