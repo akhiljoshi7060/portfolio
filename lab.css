@@ -191,7 +191,7 @@ body:has(dialog[open]){overflow:hidden}
   footer a:last-child{margin-left:0}
   figure video,figure img{max-height:330px}
   .calibration-views{grid-template-columns:1fr;gap:14px}
-  .photos{order:1;grid-template-columns:1fr 1fr}
+  .photos{order:1;grid-template-columns:minmax(0,1fr)}
   #skills .entry{align-items:stretch}
   #depthai figure{width:min(100%,345px);margin:auto}
   .readout{font-size:12px}
@@ -210,6 +210,6 @@ body:has(dialog[open]){overflow:hidden}
   .contact{font-size:14px;column-gap:6px;justify-content:space-between}
 }
 
-#graduation{width:min(100%,276px);margin:36px auto 0;text-align:center}
+#graduation{width:100%;margin:0;text-align:center}
 #graduation video{display:block;width:100%;height:auto;max-height:none;cursor:auto}
 #graduation figcaption{margin-top:8px;font-size:14px}
