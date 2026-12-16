@@ -1,6 +1,6 @@
 'use strict';
 
-// Use a muted loop for the background, previews, and expanded demos.
+// Use a muted loop for the background and inline previews.
 function start(video) {
   if (!video.isConnected || document.hidden || video.error) return;
   if (video.ended) video.currentTime = 0;
@@ -17,7 +17,7 @@ function keepLooping(video) {
   start(video);
 }
 function startAll() {
-  document.querySelectorAll('video:not(#graduation video, #workshop)').forEach(start);
+  document.querySelectorAll('video:not([controls])').forEach(start);
 }
 const visible = new IntersectionObserver(entries => {
   for (const {target: video, isIntersecting} of entries) {
@@ -30,7 +30,7 @@ const visible = new IntersectionObserver(entries => {
     start(video);
   }
 });
-for (const video of document.querySelectorAll('video:not(#graduation video, #workshop)')) {
+for (const video of document.querySelectorAll('video:not([controls])')) {
   keepLooping(video);
   visible.observe(video);
 }
@@ -52,6 +52,8 @@ function showMedia(link, startTime = 0) {
   original.href = link.href;
   if (isVideo) {
     media.setAttribute('aria-label', label);
+    media.controls = media.playsInline = media.loop = true;
+    media.muted = true;
   } else {
     media.alt = label;
   }
@@ -59,7 +61,7 @@ function showMedia(link, startTime = 0) {
   if (isVideo && startTime > 0) media.currentTime = startTime;
   player.replaceChildren(media);
   dialog.showModal();
-  if (isVideo) keepLooping(media);
+  if (isVideo) start(media);
 }
 
 for (const preview of document.querySelectorAll('article video')) {
