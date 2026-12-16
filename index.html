@@ -1,685 +1,368 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akhil Joshi | Robotics Portfolio</title>
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #333; line-height: 1.6; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-    /* ───────── NAVBAR ───────── */
-    .navbar {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.93);
-      backdrop-filter: blur(10px);
-      padding: 12px 24px;
-      border-radius: 50px;
-      z-index: 1000;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
-    .navbar ul { display: flex; list-style: none; gap: 32px; }
-    .navbar a { text-decoration: none; color: #333; font-weight: 500; transition: color 0.25s; }
-    .navbar a:hover,
-    .navbar a.active { color: #22c55e; }
-
-    /* ───────── HERO ───────── */
-    .hero {
-      min-height: 100vh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -2;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: -1;
-    }
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transform: translateY(-80px);
-      max-width: 1100px;
-      padding: 0 20px;
-    }
-    .hero-content h1 {
-      font-size: clamp(2rem, 6vw, 4rem);
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
-      margin-bottom: 160px; /* gap for UC logo */
-    }
-    .highlight { color: #22c55e; }
-    .btn {
-      background: #22c55e;
-      color: #fff;
-      padding: 18px 42px;
-      border-radius: 34px;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-      transition: 0.2s;
-    }
-    .btn:hover { background: #16a34a; transform: translateY(-3px); }
-
-    /* ───────── ABOUT ───────── */
-    .about { padding: 90px 0; background: #f9fafb; }
-    .about-content {
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .about-image img {
-      width: 100%;
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-    }
-    .about-text h2 { font-size: 2rem; margin-bottom: 16px; }
-    .about-text p { margin-bottom: 20px; color: #555; font-size: 1.05rem; }
-
-    /* ───────── SKILLS ───────── */
-    .skills { padding: 90px 0; background: #fff; }
-    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 44px; }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 18px;
-    }
-    .skill-item {
-      background: #fff;
-      padding: 20px 14px;
-      border-radius: 15px;
-      text-align: center;
-      border: 2px solid #f0f0f0;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-      transition: transform 0.25s;
-    }
-    .skill-item:hover {
-      transform: translateY(-5px);
-      border-color: #22c55e;
-      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.18);
-    }
-    .skill-item img { width: 50px; height: 50px; object-fit: contain; margin: 0 auto 10px; }
-    .skill-item h3 { font-size: 0.9rem; font-weight: 600; }
-
-    /* ───────── PROJECTS ───────── */
-    .projects { padding: 90px 0; background: #f9fafb; }
-    .project-grid { display: flex; flex-direction: column; gap: 48px; }
-    .project-card {
-      background: #fff;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-    .project-media-row-triple {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 15px;
-      min-height: 350px;
-      padding: 20px;
-    }
-    .project-media-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      min-height: 350px;
-      padding: 20px;
-    }
-    .project-video-container,
-    .project-presentation-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .project-video-container video { width: 100%; height: 100%; object-fit: cover; }
-    .project-presentation-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 20px;
-      background: #f8f9fa;
-    }
-    .project-content { padding: 26px; }
-    .project-content h3 { font-size: 1.4rem; margin-bottom: 12px; }
-    .project-content p { font-size: 1rem; margin-bottom: 18px; color: #555; }
-    .project-link {
-      display: inline-block;
-      color: #22c55e;
-      padding: 10px 18px;
-      border: 2px solid #22c55e;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.25s;
-    }
-    .project-link:hover { background: #22c55e; color: #fff; }
-
-    /* ───────── FOOTER ───────── */
-    .footer { padding: 52px 0; text-align: center; background: #333; color: #fff; }
-    .social-links { display: flex; justify-content: center; gap: 26px; margin-bottom: 20px; }
-    .social-links a { color: #fff; font-size: 1.1rem; text-decoration: none; transition: color 0.2s; }
-    .social-links a:hover { color: #22c55e; }
-
-    @media (max-width: 968px) {
-      .about-content { grid-template-columns: 1fr; }
-      .hero-content { transform: translateY(-50px); }
-      .hero-content h1 { font-size: clamp(1.6rem, 8vw, 2.8rem); margin-bottom: 120px; }
-    }
-
-    /* Portfolio improvements */
-    .hero-content { transform: translateY(-24px); width: min(100%, 920px); }
-    .hero-content h1 { line-height: 1.15; margin-bottom: 20px; }
-    .hero-intro { max-width: 650px; color: #fff; font-size: 1.1rem; text-shadow: 0 2px 8px rgba(0,0,0,.65); margin-bottom: 32px; }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-secondary { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.75); }
-    .btn-secondary:hover { background: rgba(255,255,255,.28); }
-    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .skill-group { background: #fff; padding: 28px; border-radius: 15px; border: 2px solid #f0f0f0; box-shadow: 0 5px 20px rgba(0,0,0,.06); }
-    .skill-group:hover { border-color: #22c55e; box-shadow: 0 8px 24px rgba(34,197,94,.18); }
-    .skill-group h3 { color: #166534; font-size: 1.15rem; margin-bottom: 14px; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-    .skill-tags li { background: #f0fdf4; color: #166534; border-radius: 999px; font-size: .92rem; padding: 6px 10px; }
-    .project-media-row, .project-media-row-triple { min-height: 280px; }
-    .project-content { padding: 28px; }
-    @media (max-width: 968px) { .hero-content { transform: none; } .hero-content h1 { margin-bottom: 20px; } }
-    @media (max-width: 600px) {
-      .container { padding: 0 18px; }
-      .navbar { top: 14px; width: calc(100% - 28px); padding: 12px 16px; }
-      .navbar ul { justify-content: center; gap: clamp(12px, 4vw, 24px); }
-      .navbar a { font-size: .92rem; }
-      .hero { min-height: 100svh; }
-      .hero-content { padding: 0 20px; }
-      .hero-content h1 { font-size: clamp(2rem, 10vw, 2.6rem); }
-      .skills-grid { grid-template-columns: 1fr; }
-      .project-media-row, .project-media-row-triple { grid-template-columns: 1fr; min-height: 0; }
-      .project-video-container, .project-presentation-container { min-height: 210px; }
-      .project-media-row-triple .project-video-container:nth-child(2) { display: none; }
-    }
-
-    .publications { padding: 90px 0; background: #fff; }
-    .publication-card { max-width: 860px; margin: 0 auto; padding: 34px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 20px; box-shadow: 0 8px 24px rgba(22, 101, 52, .08); }
-    .publication-type { color: #15803d; font-size: .8rem; font-weight: 700; letter-spacing: .08em; margin-bottom: 10px; }
-    .publication-card h3 { font-size: 1.55rem; margin-bottom: 10px; }
-    .publication-authors, .publication-venue, .publication-summary { color: #475569; margin-bottom: 12px; }
-    .publication-summary { color: #334155; }
-    @media (max-width: 600px) { .publication-card { padding: 24px; } .navbar ul { gap: 10px; } .navbar a { font-size: .82rem; } }
-  
-    /* Restore the icon-based Skills grid. */
-    .skills-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 18px; }
-    @media (max-width: 600px) { .skills-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); } }
-      .social-links { flex-wrap: wrap; gap: 12px 24px; }
-    .hero-links { margin: 24px auto 0; text-shadow: 0 1px 5px #000; }
-    .hero-links a { font-weight: 600; font-size: 1rem; }
-    .social-links a:hover { text-decoration: underline; }
-    .publication-card + .publication-card { margin-top: 24px; }
-    .publication-card { background: #fff; border-color: #dce5df; box-shadow: none; }
-    .project-video-container video { object-fit: contain; background: #111; }
-    @media (max-width: 600px) {
-      .project-media-row-triple .project-video-container:nth-child(2) { display: flex; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akhil Joshi | Robotics Engineer</title>
+<meta name="description" content="Akhil Joshi, Robotics Assistant Specialist in UC Riverside's Robotics and Explainable AI Lab (REAL). Research and projects in human-robot interaction, manipulation and control.">
+<link rel="stylesheet" href="lab.css?v=16">
+<link rel="icon" href="src/research/gripper.svg">
+<script defer src="lab.js?v=9"></script>
+<script defer src="src/research/calibration.js?v=4"></script>
 </head>
-<body>
+<body id="home">
+<video id="campus" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture src="src/background%20video/background.mp4" poster="src/research/riverside.jpg"></video>
+<main>
+<header class="profile" id="about" aria-label="About Akhil Joshi">
+  <a href="src/webp/profile1.jpg" class="portrait" data-photo><img width="960" height="1280" src="src/webp/profile1.jpg" alt="Akhil Joshi with a mobile manipulator in the lab"></a>
+  <div>
+    <h1>Akhil Joshi</h1>
+    <p class="profession">Robotics Engineer <span>Los Angeles, CA</span></p>
+    <p>I build vision and control software for robot arms. For my <a href="https://robotics.ucr.edu/about/graduate-overview">master's in robotics</a> at UC Riverside, I programmed a Kinova Gen3 to <a href="#paths">cut gelatin along hand-drawn lines</a>. I tested 30 cuts across three path shapes. The mean error for each shape was under 1 mm.</p>
+    <p>As a Robotics Assistant Specialist at UCR's <a href="https://sites.google.com/view/ucr-real/people">Robotics and Explainable AI Lab (REAL)</a>, I study how robots recognize assembly steps from human demonstrations.</p>
+    <p>I'm looking for engineering roles in manipulation, motion planning and perception.</p>
+    <nav class="contact" aria-label="Contact and profiles">
+      <a href="mailto:akhiljoshi436@gmail.com">Gmail</a>
+      <a href="src/pdf/Akhil-Joshi-Resume.pdf">Resume</a>
+      <a href="https://github.com/akhiljoshi7060">GitHub</a>
+      <a href="https://linkedin.com/in/akhiljoshi255">LinkedIn</a>
+      <a href="https://arxiv.org/abs/2606.08341">arXiv</a>
+    </nav>
+  </div>
+</header>
 
-<!-- ───────── NAVBAR ───────── -->
-  <nav class="navbar">
-    <ul>
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#publications">Publications</a></li>
-    </ul>
-  </nav>
+<nav class="contents" aria-label="Sections">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#research">Publications</a>
+  <a href="#projects">Robotics projects</a>
+  <a href="#vision">Computer vision</a>
+  <a href="#skills">Skills &amp; education</a>
+</nav>
 
-  <!-- ───────── HERO ───────── -->
-  <section id="home" class="hero">
-    <video class="hero-video" autoplay loop muted playsinline>
-      <source src="src/background%20video/background.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-content" data-aos="fade-up">
-      <h1><span class="highlight">Akhil Joshi</span><br>Robotics Engineer</h1>
-      <a href="#projects" class="btn">View project demos</a>
-      <div class="social-links hero-links">
-        <a href="https://linkedin.com/in/akhiljoshi255">LinkedIn</a>
-        <a href="https://github.com/akhiljoshi7060">GitHub</a>
-        <a href="https://arxiv.org/abs/2606.08341">arXiv</a>
-        <a href="mailto:akhiljoshi436@gmail.com">Email me</a>
-      </div>
+<section id="experience">
+<h2>Experience</h2>
+<article class="entry" id="riverside">
+  <div class="ucr-photos">
+    <h3>University of California, Riverside</h3>
+    <figure class="real-team">
+      <a href="src/research/real-team.jpg" data-photo>
+        <img src="src/research/real-team.jpg" width="4032" height="3024" loading="lazy" alt="Akhil Joshi with his REAL Lab teammates at UC Riverside">
+      </a>
+      <figcaption>With my REAL Lab teammates at UC Riverside</figcaption>
+    </figure>
+    <figure class="tiago">
+      <a href="src/research/tiago.jpg" data-photo>
+        <img src="src/research/tiago.jpg" width="1200" height="1600" loading="lazy" alt="Akhil Joshi with the PAL Robotics TIAGo mobile manipulator">
+      </a>
+      <figcaption>With TIAGo in the lab</figcaption>
+    </figure>
+    <figure class="graduation">
+      <a href="src/research/graduation.jpg" data-photo>
+        <img src="src/research/graduation.jpg" width="1200" height="1407" alt="Akhil Joshi at UC Riverside commencement, M.S. in Robotics, Class of 2025">
+      </a>
+      <figcaption>M.S. in Robotics, Class of 2025<br><a href="src/background%20video/background.mp4" data-video>Campus video</a></figcaption>
+    </figure>
+  </div>
+  <div>
+    <div class="role">
+      <h4>Robotics Assistant Specialist</h4>
+      <span>Jul 2025 &ndash; Present</span>
+      <p class="role-meta"><a href="https://sites.google.com/view/ucr-real/people">Robotics and Explainable AI Lab</a> &middot; Full-time</p>
+      <ul>
+        <li>Led a study on predicting human intent during <a href="#assembly">toy car assembly</a>. Collected and labeled demonstrations, used conformal prediction to flag uncertainty and tested corrections from a vision-language model.</li>
+        <li>Integrated a Kinova Gen3 and Robotiq gripper with <a href="#impedance">impedance control</a> in ROS. Maintain 10+ lab systems, including robot arms, drones and cameras.</li>
+        <li>Built a hardware-in-the-loop test rig for 100+ embedded units, <strong>cutting debugging time by 45%</strong>. Designed fixtures and documented test procedures.</li>
+      </ul>
     </div>
-  </section>
-
-  <!-- ───────── ABOUT ───────── -->
-  <section id="about" class="about">
-    <div class="container">
-      <div class="about-content" data-aos="fade-up">
-        <div class="about-image">
-          <img src="src/webp/profile1.jpg" alt="Akhil Joshi" />
-        </div>
-        <div class="about-text">
-          <h2>About Me</h2>
-          <p>
-            Robotics engineer with hands-on experience building autonomous systems across ROS/ROS 2, computer vision, motion planning, and embedded AI. I turn perception and control concepts into tested robotic prototypes using Python, C++, Gazebo, Jetson, and real-world sensors.
-          </p>
-          <a href="src/pdf/akhil.pdf" target="_blank" class="btn">Download Resume</a>
-        </div>
-      </div>
+    <div class="role">
+      <h4>Graduate Student Researcher</h4>
+      <span>Apr 2024 &ndash; Jul 2025</span>
+      <p class="role-meta"><a href="https://rams.engr.ucr.edu/about/people">RaMS Lab</a> &middot; Part-time</p>
+      <ul>
+        <li>Calibrated a wrist-mounted RGB-D camera and mapped image points to 3D waypoints for a seven-axis Kinova arm. Planned <a href="#paths">cutting paths</a> in MoveIt and measured the deviation of each cut from the reference line.</li>
+        <li>Combined YOLO detections with LiDAR mapping and Kalman filtering. Deployed INT8 inference on a Jetson Nano using TensorRT and ran <strong>200+ closed-loop tests</strong>.</li>
+      </ul>
     </div>
-  </section>
-
-  <!-- ───────── SKILLS ───────── -->
-  <section id="skills" class="skills">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">Skills</h2>
-
-      <div class="skills-grid">
-        <!-- ROS -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/ros.png" alt="ROS" />
-          <h3>ROS</h3>
-        </div>
-        <!-- Gazebo -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/gazebo.png" alt="Gazebo" />
-          <h3>Gazebo</h3>
-        </div>
-        <!-- MoveIt -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/moveit1.jpg" alt="MoveIt" />
-          <h3>MoveIt</h3>
-        </div>
-        <!-- MATLAB -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/MATLAB.png" alt="MATLAB" />
-          <h3>MATLAB</h3>
-        </div>
-        <!-- Python -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/python.png" alt="Python" />
-          <h3>Python</h3>
-        </div>
-        <!-- C++ -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/cpplogo.png" alt="C++" />
-          <h3>C++</h3>
-        </div>
-        <!-- Computer Vision -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Computer_vision.png" alt="Computer Vision" />
-          <h3>Computer Vision</h3>
-        </div>
-        <!-- Deep Learning -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Deep_learning.png" alt="Deep Learning" />
-          <h3>Deep Learning</h3>
-        </div>
-        <!-- Lidar -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Lidar.png" alt="LIDAR" />
-          <h3>LIDAR</h3>
-        </div>
-        <!-- Machine Learning -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Machine Learning.png" alt="Machine Learning" />
-          <h3>Machine Learning</h3>
-        </div>
-        <!-- OpenCV -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/OpenCV_Logo_with_text.png" alt="OpenCV" />
-          <h3>OpenCV</h3>
-        </div>
-        <!-- SolidWorks -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/SolidWorks.png" alt="SolidWorks" />
-          <h3>SolidWorks</h3>
-        </div>
-        <!-- Arduino -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/arduino.webp" alt="Arduino" />
-          <h3>Arduino</h3>
-        </div>
-        <!-- Raspberry Pi -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/raspberry-pi.png" alt="Raspberry Pi" />
-          <h3>Raspberry Pi</h3>
-        </div>
-        <!-- Jetson Nano -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Jetson.png" alt="Jetson Nano" />
-          <h3>Jetson Nano</h3>
-        </div>
-        <!-- Linux -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/linux.png" alt="Linux" />
-          <h3>Linux</h3>
-        </div>
-        <!-- RViz -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/rviz.png" alt="RViz" />
-          <h3>RViz</h3>
-        </div>
-        <!-- AutoCAD -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/autocad.png" alt="AutoCAD" />
-          <h3>AutoCAD</h3>
-        </div>
-        <!-- LabVIEW -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/LabVIEW.png" alt="LabVIEW" />
-          <h3>LabVIEW</h3>
-        </div>
-        <!-- PLC -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/PLC.png" alt="PLC" />
-          <h3>PLC</h3>
-        </div>
-        <!-- ROS2 -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/ROS2.png" alt="ROS2" />
-          <h3>ROS2</h3>
-        </div>
-        <!-- Sensor Fusion -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/sensor-fusion.png" alt="Sensor Fusion" />
-          <h3>Sensor Fusion</h3>
-        </div>
-        <!-- PCL -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Pcl_(PointClouds_library).png" alt="PCL" />
-          <h3>PCL</h3>
-        </div>
-        <!-- Blender -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/blender.png" alt="Blender" />
-          <h3>Blender</h3>
-        </div>
-        <!-- Simulink -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Simulink.png" alt="Simulink" />
-          <h3>Simulink</h3>
-        </div>
-        <!-- TensorFlow -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/download.png" alt="TensorFlow" />
-          <h3>TensorFlow</h3>
-        </div>
-        <!-- VS Code -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/vscode.png" alt="VS Code" />
-          <h3>VS Code</h3>
-        </div>
-        <!-- GitHub -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/github.png" alt="GitHub" />
-          <h3>GitHub</h3>
-        </div>
-        <!-- Docker -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/docker.jpg" alt="Docker" />
-          <h3>Docker</h3>
-        </div>
-        <!-- Bash -->
-        <div class="skill-item" data-aos="fade-up">
-          <img src="src/png/Photoshop.png" alt="Photoshop" />
-          <h3>Photoshop</h3>
-        </div>
-        <!-- Git -->
-        <div class="skill-item" data-aos="fade-up">
-         <img src="src/png/git.jpg" alt="Git" />
-         <h3>Git</h3>
-        </div>
-        <!-- Unity -->
-        <div class="skill-item" data-aos="fade-up">
-         <img src="src/png/PID-Controller.png" alt="PID" />
-         <h3>PID</h3>
-        </div>
-       </div>
+    <div class="role">
+      <h4>Graduate Teaching Assistant</h4>
+      <span>Oct 2024 &ndash; Jan 2025</span>
+      <p class="role-meta">Hardware lab &middot; Part-time</p>
+      <ul>
+        <li>Taught <strong>30+ students</strong> to wire sensors, control motors and debug firmware. Showed them how to isolate wiring and signal faults with a multimeter and oscilloscope.</li>
+        <li>Guided students from component selection and circuit assembly through prototype testing. Reviewed their code and evaluated their technical reports.</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</article>
+</section>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications" class="publications">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">Publications</h2>
-      <article class="publication-card">
-          <p class="publication-type">ARXIV PREPRINT · 2026</p>
-          <h3>Uncertainty-Aware Action Segmentation for Human-to-Robot Assembly Teleoperation</h3>
-          <p class="publication-authors">Fnu Heman, Yixuan Wang, Kolin Xu, Conner Wallace, John Dang, <strong>Akhil Joshi</strong>, Vignesh Thondikulam, Jun Sheng, Pinhas Ben-Tzvi, and Mingyu Cai</p>
-          <p class="publication-summary">We studied how human assembly demonstrations can help identify when one action ends and the next begins during robot teleoperation.</p>
-          <a class="project-link" href="https://arxiv.org/abs/2606.08341">Read on arXiv</a>
-        </article>
-        <article class="publication-card" data-aos="fade-up">
-        <p class="publication-type">JOURNAL ARTICLE · 2023</p>
-        <h3>Fire Fighting Robot</h3>
-        <p class="publication-authors">Sidharth Thangaraja, Pavan R, Avinash V, Ankur Karn, Akhil Joshi, Prabandh Battu, G Sadashiv Shri Ram, and Rallapalli Dinesh Sai</p>
-        <p class="publication-venue">International Journal of All Research Education and Scientific Methods (IJARESM), Volume 11, Issue 1, January 2023.</p>
-        <p class="publication-summary">Coauthored a paper presenting QRob, a compact fire-fighting robot with obstacle avoidance, flame detection, remote monitoring, and autonomous fire-location capabilities.</p>
-        <a class="project-link" href="src/pdf/AKHIL_Publication.pdf" target="_blank" rel="noopener noreferrer">Read publication (PDF)</a>
-      </article>
+<section id="research">
+<h2>Publications</h2>
+<article class="entry" id="assembly">
+  <h3><a href="https://arxiv.org/abs/2606.08341">Uncertainty-Aware Action Segmentation for Human-to-Robot Assembly Teleoperation</a></h3>
+  <p class="venue">arXiv preprint, 2026</p>
+  <div class="paper-body">
+    <div>
+      <h4>Abstract <span>(abridged)</span></h4>
+      <p>We trained a model to identify 22 assembly actions in videos of people building toy cars. Fine-tuning it with nine robot demonstrations improved the test Edit score, a measure of action sequence accuracy, from 55.23 to 72.51. Selective corrections raised the score to 73.45, while accepting every correction lowered it to 67.86.</p>
+      <div class="resources"><a href="https://arxiv.org/pdf/2606.08341">Paper</a><a href="https://arxiv.org/abs/2606.08341">Full abstract</a><a href="src/research/assembly-demo.mp4" data-video>Assembly demo</a></div>
     </div>
-  </section>
-  <!-- PROJECTS ───────── -->
-  <section id="projects" class="projects">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">Projects</h2>
-      <div class="project-grid">
+    <figure><video autoplay muted loop playsinline preload="auto" src="src/research/assembly-demo.mp4" poster="src/research/assembly-demo.jpg" aria-label="Human and robot views of toy car assembly with predicted action labels"></video></figure>
+  </div>
+</article>
 
-        <!-- Project 1 -->
-        <div class="project-card" data-aos="fade-up">
-          <div class="project-media-row-triple">
-            <div class="project-video-container">
-              <video controls preload="none" playsinline poster="src/images/obstacle.jpg">
-                <source src="src/videos/obstacle.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="project-video-container">
-              <video controls preload="none" playsinline poster="src/images/obstacle.jpg">
-                <source src="src/videos/obstacle_1.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="project-presentation-container">
-              <img src="src/images/obstacle.jpg" alt="Obstacle Avoidance" />
-            </div>
-          </div>
-          <div class="project-content">
-            <h3>Obstacle Avoidance Robot</h3>
-            <p>
-              A ROS-based multi-robot system for autonomous navigation,
-              SLAM-based mapping, real-time obstacle avoidance,
-              and victim detection using ArUco markers in Gazebo simulation.
-            </p>
-            <a
-              class="project-link"
-              target="_blank"
-              href="https://github.com/akhiljoshi7060/obstacle-avoidance-robot"
-              >View on GitHub</a
-            >
-          </div>
-        </div>
+<article class="entry" id="fire">
+  <h3><a href="src/pdf/AKHIL_Publication.pdf">Fire Fighting Robot</a></h3>
+  <p class="venue">IJARESM, Vol. 11, Issue 1, January 2023</p>
+  <h4>Abstract <span>(abridged)</span></h4>
+  <p>We developed QRob, a compact mobile robot for reaching fires in narrow spaces. It uses an ultrasonic sensor to avoid obstacles and a flame sensor to locate a fire. The robot stops within 40 cm of the flame so an operator can monitor the scene by camera and activate the water pump remotely.</p>
+  <div class="resources"><a href="src/pdf/AKHIL_Publication.pdf">Paper</a></div>
+</article>
 
-        <!-- Project 2 -->
-        <div class="project-card" data-aos="fade-up">
-          <div class="project-media-row">
-            <div class="project-video-container">
-              <video controls preload="none" playsinline poster="src/images/litter.png">
-                <source src="src/videos/Litter.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="project-presentation-container">
-              <img src="src/images/litter.png" alt="Litter Locator" />
-            </div>
-          </div>
-          <div class="project-content">
-            <h3>Litter Locator</h3>
-            <p>
-              Drone-based system using YOLO and RNN models to detect trash in aerial images.
-              Trained on 772 images with 3,718 annotations, optimized for NVIDIA Jetson Xavier NX.
-            </p>
-            <a
-              class="project-link"
-              target="_blank"
-              href="https://github.com/akhiljoshi7060/Litter-Locator"
-              >View on GitHub</a
-            >
-          </div>
-        </div>
+</section>
 
-        <!-- Project 3 -->
-        <div class="project-card" data-aos="fade-up">
-          <div class="project-media-row">
-            <div class="project-video-container">
-              <video controls preload="none" playsinline poster="src/images/self.jpg">
-                <source src="src/videos/Self-checkout.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="project-presentation-container">
-              <img src="src/images/self.jpg" alt="Self-Checkout System" />
-            </div>
-          </div>
-          <div class="project-content">
-            <h3>Self-Checkout System</h3>
-            <p>
-              Automated fruit self-checkout using YOLOv8 on Jetson Nano with weight sensing and cloud SQL integration for faster,
-              error-free supermarket checkout.
-            </p>
-            <a
-              class="project-link"
-              target="_blank"
-              href="https://github.com/akhiljoshi7060/Self-Checkout-System-Jetson-Nano"
-              >View on GitHub</a
-            >
-          </div>
-        </div>
+<section id="projects">
+<h2>Robotics projects</h2>
+<article class="entry" id="impedance">
+  <div class="impedance-clips">
+    <figure>
+      <video autoplay muted loop playsinline preload="auto" width="960" height="960" src="src/research/kinova-return.mp4" poster="src/research/kinova-return.jpg" aria-label="The Kinova wrist yields to a push and returns toward its target after release"></video>
+      <figcaption><a href="src/research/kinova-return.mp4" data-video>Return test</a></figcaption>
+    </figure>
+    <figure>
+      <video autoplay muted loop playsinline preload="auto" width="366" height="640" src="src/research/kinova-motion.mp4" poster="src/research/kinova-motion.jpg" aria-label="A hand guides the Kinova Gen3 arm away from a marked line"></video>
+      <figcaption><a href="src/research/kinova-motion.mp4" data-video>Hand guidance</a></figcaption>
+    </figure>
+  </div>
+  <div><h3>Kinova Gen3 impedance control and hand guidance</h3>
+    <p>When I push the Kinova's wrist, the arm yields. When I let go, it moves back toward its target. I implemented this response in ROS using an impedance controller.</p>
+    <p>The controller uses stiffness to set the restoring force and damping to limit oscillation. I tested it with short pushes at the wrist and longer movements guided by hand.</p>
+    <div class="resources"><a href="src/research/kinova.png" data-photo>Lab setup</a><a href="https://github.com/mathworks/Robotic-Arm-Impedance-Control">Control reference</a></div></div>
+</article>
 
-        <!-- Project 4 -->
-        <div class="project-card" data-aos="fade-up">
-          <div class="project-media-row">
-            <div class="project-video-container">
-              <video controls preload="none" playsinline poster="src/images/lane_detection.jpg">
-                <source src="src/videos/Lane.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="project-presentation-container">
-              <img src="src/images/lane_detection.jpg" alt="Lane Detection" />
-            </div>
-          </div>
-          <div class="project-content">
-            <h3>Lane Curvature Detection</h3>
-            <p>
-              Deep learning-based lane detection and curvature estimation using Bezier curve representations. Trained and evaluated on the TuSimple dataset,
-              with Jupyter notebooks for research experiments and a full PyTorch pipeline (train.py, inference.py) featuring custom losses, ResNet backbones, and visualization tools.
-            </p>
-            <a
-              class="project-link"
-              target="_blank"
-              href="https://github.com/akhiljoshi7060/Lane-Curvature-Detection"
-              >View on GitHub</a
-            >
-          </div>
-        </div>
+<article class="entry" id="paths">
+  <figure>
+    <video autoplay muted loop playsinline data-restart-on-view data-continue preload="auto" src="src/research/curve-4x.mp4" poster="src/research/curve-fast.jpg" aria-label="Wrist camera and RViz views of the S-curve tracking test at four times normal speed"></video>
+    <figcaption>Line tracking at 4&times;, from 0:40</figcaption>
+  </figure>
+  <div><h3>Vision-Based Autonomous Gelatin Cutting Using a 7-DOF Kinova Gen3 Robotic Arm</h3>
+    <p>For my master's project, I tested line detection on paper before moving to gelatin. I calibrated the wrist camera, extracted the centerline of each mark and converted it into 3D waypoints. I used ROS Noetic and MoveIt to plan and execute each cut.</p>
+    <table>
+      <caption>Deviation from the marked line, 10 cuts per shape</caption>
+      <thead><tr><th scope="col">Path</th><th scope="col">Mean</th><th scope="col">Maximum</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="src/research/path-2.jpg" data-photo>Straight</a></th><td>0.50 mm</td><td>0.80 mm</td></tr>
+        <tr><th scope="row"><a href="src/research/path-3.jpg" data-photo>Curved</a></th><td>0.75 mm</td><td>1.05 mm</td></tr>
+        <tr><th scope="row"><a href="src/research/path-4.jpg" data-photo>Zigzag</a></th><td>0.90 mm</td><td>1.30 mm</td></tr>
+      </tbody>
+    </table>
+    <div class="resources"><a href="src/research/curve-4x.mp4" data-video>4&times; demo</a><a href="src/research/curve.mp4" data-video>Original (2:08)</a><a href="src/research/path-1.jpg" data-photo>Targets</a><a href="src/research/path-0.jpg" data-photo>Close-ups</a></div>
+  </div>
+</article>
 
-        <!-- Project 5 -->
-        <div class="project-card" data-aos="fade-up">
-          <div class="project-media-row">
-            <div class="project-video-container">
-              <video controls preload="none" playsinline poster="src/images/fire.jpg">
-                <source src="src/videos/fire.mp4" type="video/mp4" />
-              </video>
-            </div>
+<article class="entry" id="handover">
+  <figure>
+    <video autoplay muted loop playsinline data-restart-on-view data-continue preload="auto" width="848" height="478" src="src/research/bottle-handover.mp4" poster="src/research/bottle-handover.jpg" aria-label="A Kinova arm delivers a bottle to a seated person and retrieves it after a drink"></video>
+  </figure>
+  <div>
+    <h3>Bottle handover with a Kinova arm</h3>
+    <p>The arm picks up a bottle and sets it on the desk within reach. After taking a drink, the person steadies the bottle while the gripper closes around it for the return trip.</p>
+    <div class="resources"><a href="src/research/bottle-handover.mp4" data-video>Full demo</a><a href="src/research/bottle-handover.mp4#t=16" data-video>Handover at 0:16</a></div>
+  </div>
+</article>
 
-            <div class="project-presentation-container">
-              <img src="src/images/fire.jpg" alt="Fire-Fighting Robot" />
-            </div>
-          </div>
-          <div class="project-content">
-            <h3>Fire-Fighting Robot</h3>
-            <p>
-              Mobile robot with 4-DOF flame-tracking arm and PID control,
-              achieving 85% flame detection accuracy in tests.
-            </p>
-            <a
-              class="project-link"
-              target="_blank"
-              href="https://github.com/akhiljoshi7060/Fire-Fighting-Mobile-Robot"
-              >View on GitHub</a
-            >
-          </div>
-        </div>
-      </div>
+<article class="entry" id="bimanual">
+  <figure><video autoplay muted loop playsinline preload="metadata" src="src/research/folding.mp4" poster="src/research/folding.jpg" aria-label="Two grippers folding a red cloth"></video></figure>
+  <div><h3>Folding cloth with two teleoperated arms</h3>
+    <p>The operator controls one arm with each hand. The challenge is keeping the two corners level as the cloth swings forward. If one gripper leads, the fold lands at an angle.</p>
+    <p>Both grippers lift the long edge together to fold the cloth into a strip. Around 0:20, the operator changes grip and folds the strip in half.</p>
+    <div class="resources"><a href="src/research/folding.mp4" data-video>Folding trial</a><a href="src/research/arm-controls.mp4" data-video>Operator view</a><a href="src/research/dual-arm.mp4" data-video>Workstation</a></div></div>
+</article>
+
+<article class="entry" id="wrists">
+  <h3>Dual-arm grasping with synchronized wrist cameras</h3>
+  <p>I paired the two wrist-camera recordings to compare how each gripper approaches an object. At 1:10, the left gripper is beside the truck's wheel while the right gripper holds a yellow part.</p>
+  <figure>
+    <video autoplay muted loop playsinline data-continue preload="auto" src="src/research/wrists.mp4" poster="src/research/wrists.jpg" aria-label="Synchronized left and right wrist cameras showing gripper contact with a toy truck and a yellow part"></video>
+    <figcaption><span>Left wrist</span><span>Right wrist</span></figcaption>
+  </figure>
+  <div class="resources"><a href="src/research/wrists.mp4" data-video>Both camera views</a><a href="src/research/wrists.mp4#t=70" data-video>Grasp at 1:10</a></div>
+</article>
+
+<article class="entry" id="calibration">
+  <h3>Fixed-camera calibration with an OAK-D and Kinova Gen3</h3>
+  <p>I moved a checkerboard through the OAK-D camera's field of view with a Kinova Gen3. OpenCV detected 70 inner corners in each image. The gold marker shows their average position in pixels.</p>
+  <div class="calibration-views">
+    <figure>
+      <video autoplay muted loop playsinline data-restart-on-view data-continue preload="auto" width="1280" height="800" src="src/research/kinova-calibration.mp4" poster="src/research/kinova-calibration.jpg" aria-label="Stop-motion views of the Kinova arm moving a checkerboard, followed by the OAK-D images with detected corners highlighted"></video>
+      <figcaption class="resources">
+        <a href="src/research/kinova-calibration.mp4" data-video aria-label="Calibration video">Video</a>
+        <a href="src/research/rgbd-projection.jpg" data-photo aria-label="RGB-D notes on projecting pixels into 3D">RGB-D notes</a>
+        <a href="https://www.mathworks.com/help/robotics/ug/estimate-pose-of-fixed-camera-relative-to-robot-base.html">MATLAB example</a>
+      </figcaption>
+    </figure>
+    <figure class="board">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Animated plot of 13 checkerboard captures with detected corners and their average position">
+        <path class="grid" d="M160 0V400M320 0V400M480 0V400M0 100H640M0 200H640M0 300H640"/>
+        <g class="centers"></g>
+        <g class="corners"></g>
+        <g class="center"><path d="M-640 0H640M0 -400V400"/><circle r="9"/><circle r="3"/></g>
+      </svg>
+      <figcaption><a id="capture" data-photo href="src/research/oak-d/1.png">OAK-D frame 1</a><span id="center"></span></figcaption>
+    </figure>
+  </div>
+  <p class="calibration-note">The plot uses 13 of 15 recorded poses. Images 11 and 12 are missing, and the camera-to-base transform remains unverified.</p>
+</article>
+<article class="entry" id="navigation">
+  <figure><video autoplay muted loop playsinline preload="metadata" src="src/videos/obstacle.mp4" poster="src/research/obstacle-preview.jpg" aria-label="Simulated mobile robot in an obstacle course"></video></figure>
+  <div><h3>Multi-robot exploration and obstacle avoidance</h3>
+    <p>In our ROS simulation, one robot explores and maps a scene while a second robot follows. ArUco markers represent people to locate during a search. The hardware video shows a separate obstacle course in the lab.</p>
+    <div class="resources"><a href="https://github.com/akhiljoshi7060/obstacle-avoidance-robot">Code</a><a href="src/videos/obstacle.mp4" data-video>Gazebo</a><a href="src/videos/obstacle_1.mp4" data-video>Hardware</a><a href="src/images/obstacle.jpg" data-photo>Setup</a><a href="src/research/turtlebot.jpg" data-photo>TurtleBot3</a></div></div>
+</article>
+
+<article class="entry" id="tracking">
+  <figure><video autoplay muted loop playsinline preload="metadata" src="src/research/candle.mp4" poster="src/research/candle.jpg" aria-label="Overhead video of a mobile robot following a candle"></video></figure>
+  <div><h3>Flame tracking on a mobile robot</h3>
+    <p>The prototype combines a four-axis arm with PID control. In the overhead test, the base turns as a candle moves across the front of the robot.</p>
+    <div class="resources"><a href="https://github.com/akhiljoshi7060/Fire-Fighting-Mobile-Robot">Code</a><a href="src/research/candle.mp4" data-video>Overhead test</a></div>
+  </div>
+  <div class="build-photos">
+    <figure>
+      <a href="src/research/mobile-chassis.jpg" data-photo><img width="1600" height="1200" loading="lazy" src="src/research/mobile-chassis.jpg" alt="Four-wheel chassis with the servo base for the arm"></a>
+      <figcaption>Chassis</figcaption>
+    </figure>
+    <figure>
+      <a href="src/research/mobile-arm.jpg" data-photo><img width="1600" height="1429" loading="lazy" src="src/research/mobile-arm.jpg" alt="Arduino Uno, motor driver and gripper arm on the chassis during assembly"></a>
+      <figcaption>Assembly</figcaption>
+    </figure>
+    <figure>
+      <a href="src/images/fire.jpg" data-photo><img width="868" height="628" loading="lazy" src="src/images/fire.jpg" alt="Assembled mobile robot with a gripper and three front sensors"></a>
+      <figcaption>Prototype</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="entry" id="simulation">
+  <figure><video autoplay muted loop playsinline preload="metadata" src="src/research/ur5e.mp4" poster="src/research/ur5e.jpg" aria-label="UR5e simulated in Gazebo"></video></figure>
+  <div><h3>UR5e reach simulation in Gazebo</h3>
+    <p>I used a simulated UR5e to study the arm's posture as the tool approaches the table and retracts. The side view shows the elbow and wrist moving together throughout the reach.</p>
+    <div class="resources"><a href="src/research/ur5e.mp4" data-video>Simulation</a><a href="src/research/tabletop.mp4" data-video>Separate tabletop arm demo</a></div></div>
+</article>
+
+<details class="kinematics wrap"><summary>Try a two-link inverse kinematics example</summary>
+<div class="dark"><div class="rig">
+<svg id="arm" viewBox="0 0 560 450" role="img" aria-label="Interactive schematic of a planar two-link arm. Drag the orange target or use the controls below.">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#ecfaf7"/><stop offset=".28" stop-color="#bdd6d8"/><stop offset=".74" stop-color="#77979f"/><stop offset="1" stop-color="#405862"/></linearGradient>
+<linearGradient id="base"><stop stop-color="#516871"/><stop offset=".34" stop-color="#d5e6e5"/><stop offset="1" stop-color="#54717c"/></linearGradient>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#709498"/></pattern>
+<g id="bearing" stroke="#b5d6d6">
+<circle r="38" fill="#223943" stroke-width="2"/><circle r="32" fill="#0f202b"/><circle r="24" fill="#435d66" stroke="#69f0ce" stroke-width="3"/><circle r="18" fill="#142831"/><path d="M-7 0H7M0-7V7"/><circle r="28" fill="none" stroke-dasharray="2.7 19.29" stroke-width="3"/></g>
+<g id="link" stroke="#c2dedf">
+<path d="M0-30L45-25H164L210-30V30L164 25H45L0 30Z" fill="url(#metal)"/>
+<path d="M47-24V24M162-24V24" stroke="#364f5a" stroke-width="3"/>
+<rect x="61" y="-13" width="88" height="26" rx="12" fill="#233c47"/>
+<path d="M72 0h41" stroke="#81f5d2" stroke-width="3"/><path d="M124-5v10m6-10v10m6-10v10" stroke-width="2"/></g>
+</defs>
+<g fill="none" stroke="#51888e"><path d="M42 389H533M403 25V408M50 222H520" stroke-dasharray="6 7"/>
+<path d="M91 389A312 312 0 0 1 505 94" stroke-dasharray="3 6"/>
+<path d="M39 51h20M49 41v20M507 51h20M517 41v20M40 352h18M49 343v18"/>
+<path d="M310 390H499V402H310Z" fill="url(#hatch)" stroke="none"/>
+<path d="M51 386h40m-40 0v-40" stroke="#78eacf" stroke-width="2"/></g>
+<g font-family="monospace" font-size="12" fill="#99b8be"><text x="97" y="390">X</text><text x="47" y="339">Y</text><text x="327" y="426">Fixed base</text></g>
+<g stroke="#c7e2e4"><path fill="url(#base)" d="M360 375l12-64h62l12 64Z"/><rect x="338" y="373" width="130" height="15" rx="3" fill="#314956"/><path d="M362 357h82" stroke="#0d222b" stroke-width="6"/><path d="M365 361h76" stroke="#6af1d5" stroke-width="2"/></g>
+<use id="upper" href="#link"/><use id="lower" href="#link"/>
+<use href="#bearing" x="403" y="313"/><use id="elbow" href="#bearing"/>
+<g id="hand">
+<path d="M-14 14v21l-19 16v25h10V56l19-11H4l19 11v20h10V51L14 35V14Z" fill="url(#base)" stroke="#deeeee" stroke-width="1.5"/>
+<rect x="-20" y="21" width="40" height="14" rx="2" fill="#223a43" stroke="#8ac9c8"/>
+<use href="#bearing" transform="scale(.70)"/>
+<g transform="translate(0 70)" stroke="#ff9654" fill="none"><circle r="33" stroke-dasharray="5 5"/><circle r="15" stroke-width="2" fill="#ff965426"/><path d="M-9 0H9M0-9V9" stroke-width="2"/></g>
+</g>
+</svg>
+<div class="readout"><span>Planar IK</span><output id="coords"></output><button id="reset" type="button">Reset</button></div>
+<div class="adjust"><label>X <input aria-label="Target X" type="range" min="58" max="300" value="114" id="x"></label><label>Y <input aria-label="Target Y" type="range" min="40" max="220" value="153" id="y"></label></div>
+<p>Drag the target or adjust X and Y. Inverse kinematics sets the joint angles.</p>
+</div>
+</div></details>
+
+</section>
+<section id="vision">
+<h2>Computer vision</h2>
+<article class="entry" id="litter">
+  <figure><video autoplay muted loop playsinline preload="metadata" src="src/videos/Litter.mp4" poster="src/research/Litter-preview.jpg" aria-label="Litter detections on grass"></video></figure>
+  <div><h3>Litter detection in aerial images</h3>
+    <p>Our team compared five YOLO models on a dataset of 772 overhead images with 3,718 annotations. At an intersection over union threshold of 0.5, YOLOv4 achieved 78.6% mean average precision, followed by YOLOv6 at 76.6%.</p>
+    <div class="resources"><a href="https://github.com/akhiljoshi7060/Litter-Locator">Code</a><a href="src/videos/Litter.mp4" data-video>Detections</a><a href="src/images/litter.png" data-photo>Project image</a></div></div>
+</article>
+
+<article class="entry" id="lanes">
+  <figure><video autoplay muted loop playsinline preload="metadata" src="src/research/highway.mp4" poster="src/research/highway.jpg" aria-label="Lane markings and vehicle detections on a highway"></video></figure>
+  <div><h3>Lane detection and curvature estimation</h3>
+    <p>We studied how B&eacute;zierLaneNet represents a lane boundary as a cubic curve with four control points. The examples show lane markings on highway footage and a pixel-level segmentation of the road.</p>
+    <div class="resources"><a href="https://github.com/akhiljoshi7060/Lane-Curvature-Detection">Code</a><a href="src/research/highway.mp4" data-video>Highway</a><a href="src/videos/Lane.mp4" data-video>Segmentation</a><a href="src/images/lane_detection.jpg" data-photo>Example</a></div></div>
+</article>
+
+<article class="entry" id="checkout">
+  <figure><video autoplay muted loop playsinline preload="metadata" src="src/videos/Self-checkout.mp4" poster="src/research/Self-checkout-preview.jpg" aria-label="Fruit classification in the checkout interface"></video></figure>
+  <div><h3>Produce checkout with a camera and load cell</h3>
+    <p>For our edge computing course, we paired a camera with a load cell to identify fruit and price it by weight. We found that the reading changed when we moved the same fruit across the weighing plate.</p>
+    <div class="resources"><a href="src/videos/Self-checkout.mp4" data-video>Demo</a><a href="src/images/self.jpg" data-photo>Setup</a></div></div>
+</article>
+
+<article class="entry" id="depthai">
+  <figure>
+    <a href="src/research/depthai.png" data-photo>
+      <span><img src="src/research/depthai.png" alt="DepthAI Viewer showing laptop and cup detections in color and aligned depth images" loading="lazy"></span>
+      <span><img src="src/research/depthai.png" alt="" loading="lazy"></span>
+    </a>
+  </figure>
+  <div><h3>Matching object detections to stereo depth</h3>
+    <p>The cup sits just beside the laptop screen. A small shift between the color and depth images could put a measurement on the wrong object.</p>
+    <p>I compared the detection boxes in both views using DepthAI Viewer. The white marker shows a depth of 0.456 m at one pixel. The full view includes the 3D point cloud.</p>
+    <div class="resources"><a href="src/research/depthai.png" data-photo>Full DepthAI view</a><a href="https://docs.luxonis.com/software-v3/depthai/depthai-components/nodes/spatial_detection_network/">DepthAI documentation</a></div></div>
+</article>
+
+</section>
+<section id="skills">
+<h2>Skills &amp; education</h2>
+<div class="entry">
+  <div class="photos">
+    <a href="src/research/bench.jpg" data-photo><img src="src/research/bench.jpg" alt="Akhil at the electronics lab" loading="lazy"></a>
+    <a href="src/research/engine.jpg" data-photo><img src="src/research/engine.jpg" alt="Engine workshop" loading="lazy"></a>
+  </div>
+  <div>
+    <dl>
+      <dt>Software</dt><dd>Python, C++, MATLAB, Linux, Docker, ROS 1 and ROS 2</dd>
+      <dt>Planning &amp; control</dt><dd>MoveIt, MoveIt 2, inverse kinematics, Cartesian path planning, impedance and force control</dd>
+      <dt>Perception</dt><dd>OpenCV, DepthAI, camera and hand-eye calibration, LiDAR SLAM, sensor fusion, Kalman filtering</dd>
+      <dt>Machine learning</dt><dd>PyTorch, YOLO, temporal action segmentation, conformal prediction, TensorRT</dd>
+      <dt>Robot hardware</dt><dd>Kinova Gen3, Franka Panda, KUKA, ALOHA, Robotiq grippers</dd>
+      <dt>Embedded testing</dt><dd>Jetson Nano, Arduino, Raspberry Pi, hardware-in-the-loop testing, firmware debugging</dd>
+      <dt>Simulation &amp; tools</dt><dd>Gazebo, RViz, Simulink, SolidWorks</dd>
+    </dl>
+    <h3>Education</h3>
+    <div class="degree"><h4>M.S. in Robotics</h4><span>2023 &ndash; 2025</span>
+      <p>University of California, Riverside</p>
+      <p class="coursework">Advanced Computer Vision, Optimal Control, Deep Learning, Edge Computing, Design and Fabrication of Robots</p>
     </div>
-  </section>
-
-  <!-- ───────── FOOTER ───────── -->
-  <footer class="footer">
-    <div class="container">
-      <div class="social-links">
-        <a href="https://linkedin.com/in/akhiljoshi255" target="_blank">LinkedIn</a>
-        <a href="https://github.com/akhiljoshi7060" target="_blank">GitHub</a>
-        <a href="mailto:ajosh055@ucr.edu">UCR email</a>
-        <a href="mailto:akhiljoshi436@gmail.com">akhiljoshi436@gmail.com</a>
-      </div>
-      <p>© <span id="year"></span> Akhil Joshi. All rights reserved.</p>
+    <div class="degree"><h4>B.Tech. in Mechanical Engineering</h4><span>2017 &ndash; 2021</span>
+      <p>Uttarakhand Technical University, India</p>
     </div>
-  </footer>
-
-  <!-- ───────── SCRIPTS ───────── -->
-  <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      if (window.AOS) {
-        AOS.init({ duration: 800, easing: "ease-in-out", once: true });
-      }
-
-      // year
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // nav highlight
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".navbar a");
-      const map = new Map([...navLinks].map((a) => [a.getAttribute("href").slice(1), a]));
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            const link = map.get(e.target.id);
-            if (!link) return;
-            if (e.isIntersecting) {
-              navLinks.forEach((l) => l.classList.remove("active"));
-              link.classList.add("active");
-            }
-          });
-        },
-        { threshold: 0.5 }
-      );
-      sections.forEach((s) => io.observe(s));
-    });
-  </script>
+  </div>
+</div>
+</section>
+<footer id="contact">
+  <a href="mailto:akhiljoshi436@gmail.com">akhiljoshi436@gmail.com</a>
+  <a href="https://linkedin.com/in/akhiljoshi255">LinkedIn</a>
+  <a href="#home">Back to top</a>
+</footer>
+</main>
+<dialog aria-labelledby="media-title">
+  <div class="bar"><h2 id="media-title"></h2><button id="close" type="button">Close</button></div>
+  <div id="player"></div>
+  <a id="original" target="_blank" rel="noopener">Open original file</a>
+</dialog>
 </body>
 </html>
-
-
-
-
-
