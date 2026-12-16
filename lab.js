@@ -17,7 +17,7 @@ function keepLooping(video) {
   start(video);
 }
 function startAll() {
-  document.querySelectorAll('video').forEach(start);
+  document.querySelectorAll('video:not(#graduation video)').forEach(start);
 }
 const visible = new IntersectionObserver(entries => {
   for (const {target: video, isIntersecting} of entries) {
@@ -30,7 +30,7 @@ const visible = new IntersectionObserver(entries => {
     start(video);
   }
 });
-for (const video of document.querySelectorAll('video')) {
+for (const video of document.querySelectorAll('video:not(#graduation video)')) {
   keepLooping(video);
   visible.observe(video);
 }
@@ -62,7 +62,7 @@ function showMedia(link, startTime = 0) {
   if (isVideo) keepLooping(media);
 }
 
-for (const preview of document.querySelectorAll('main video')) {
+for (const preview of document.querySelectorAll('article video')) {
   const links = preview.closest('article').querySelectorAll('a[data-video]');
   const link = [...links].find(link => link.href === preview.src);
   if (link) preview.onclick = () => showMedia(link, preview.hasAttribute('data-continue') ? preview.currentTime : 0);
@@ -119,3 +119,14 @@ $('#reset').onclick=()=>{x.value=x.defaultValue;y.value=y.defaultValue;pose()};
 pose();
 
 
+
+const cap = document.querySelector('#graduation video');
+cap.defaultPlaybackRate = cap.playbackRate = 0.125;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    cap.play().catch(() => {});
+  }, {threshold: 0.25});
+  reveal.observe(cap);
+}

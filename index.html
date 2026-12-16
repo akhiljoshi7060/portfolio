@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akhil Joshi | Robotics Engineer</title>
 <meta name="description" content="Akhil Joshi, Robotics Assistant Specialist in UC Riverside's Robotics and Explainable AI Lab (REAL). Research and projects in human-robot interaction, manipulation and control.">
-<link rel="stylesheet" href="lab.css?v=16">
+<link rel="stylesheet" href="lab.css?v=17">
 <link rel="icon" href="src/research/gripper.svg">
-<script defer src="lab.js?v=9"></script>
+<script defer src="lab.js?v=10"></script>
 <script defer src="src/research/calibration.js?v=4"></script>
 </head>
 <body id="home">
@@ -18,7 +18,7 @@
   <div>
     <h1>Akhil Joshi</h1>
     <p class="profession">Robotics Engineer <span>Los Angeles, CA</span></p>
-    <p>I build vision and control software for robot arms. For my <a href="https://robotics.ucr.edu/about/graduate-overview">master's in robotics</a> at UC Riverside, I programmed a Kinova Gen3 to <a href="#paths">cut gelatin along hand-drawn lines</a>. I tested 30 cuts across three path shapes. The mean error for each shape was under 1 mm.</p>
+    <p>I build vision and control software for robot arms. For my master's in robotics at UC Riverside, I programmed a Kinova Gen3 to <a href="#paths">cut gelatin along hand-drawn lines</a>. I tested 30 cuts across three path shapes. The mean error for each shape was under 1 mm.</p>
     <p>As a Robotics Assistant Specialist at UCR's <a href="https://sites.google.com/view/ucr-real/people">Robotics and Explainable AI Lab (REAL)</a>, I study how robots recognize assembly steps from human demonstrations.</p>
     <p>I'm looking for engineering roles in manipulation, motion planning and perception.</p>
     <nav class="contact" aria-label="Contact and profiles">
@@ -26,7 +26,6 @@
       <a href="src/pdf/Akhil-Joshi-Resume.pdf">Resume</a>
       <a href="https://github.com/akhiljoshi7060">GitHub</a>
       <a href="https://linkedin.com/in/akhiljoshi255">LinkedIn</a>
-      <a href="https://arxiv.org/abs/2606.08341">arXiv</a>
     </nav>
   </div>
 </header>
@@ -61,7 +60,7 @@
       <a href="src/research/graduation.jpg" data-photo>
         <img src="src/research/graduation.jpg" width="1200" height="1407" alt="Akhil Joshi at UC Riverside commencement, M.S. in Robotics, Class of 2025">
       </a>
-      <figcaption>M.S. in Robotics, Class of 2025<br><a href="src/background%20video/background.mp4" data-video>Campus video</a></figcaption>
+      <figcaption>M.S. in Robotics, Class of 2025</figcaption>
     </figure>
   </div>
   <div>
@@ -106,7 +105,7 @@
     <div>
       <h4>Abstract <span>(abridged)</span></h4>
       <p>We trained a model to identify 22 assembly actions in videos of people building toy cars. Fine-tuning it with nine robot demonstrations improved the test Edit score, a measure of action sequence accuracy, from 55.23 to 72.51. Selective corrections raised the score to 73.45, while accepting every correction lowered it to 67.86.</p>
-      <div class="resources"><a href="https://arxiv.org/pdf/2606.08341">Paper</a><a href="https://arxiv.org/abs/2606.08341">Full abstract</a><a href="src/research/assembly-demo.mp4" data-video>Assembly demo</a></div>
+      <div class="resources"><a href="https://arxiv.org/pdf/2606.08341">Paper</a><a href="src/research/assembly-demo.mp4" data-video>Assembly demo</a></div>
     </div>
     <figure><video autoplay muted loop playsinline preload="auto" src="src/research/assembly-demo.mp4" poster="src/research/assembly-demo.jpg" aria-label="Human and robot views of toy car assembly with predicted action labels"></video></figure>
   </div>
@@ -138,7 +137,7 @@
   <div><h3>Kinova Gen3 impedance control and hand guidance</h3>
     <p>When I push the Kinova's wrist, the arm yields. When I let go, it moves back toward its target. I implemented this response in ROS using an impedance controller.</p>
     <p>The controller uses stiffness to set the restoring force and damping to limit oscillation. I tested it with short pushes at the wrist and longer movements guided by hand.</p>
-    <div class="resources"><a href="src/research/kinova.png" data-photo>Lab setup</a><a href="https://github.com/mathworks/Robotic-Arm-Impedance-Control">Control reference</a></div></div>
+    <div class="resources"><a href="src/research/kinova.png" data-photo>Lab setup</a></div></div>
 </article>
 
 <article class="entry" id="paths">
@@ -199,7 +198,6 @@
       <figcaption class="resources">
         <a href="src/research/kinova-calibration.mp4" data-video aria-label="Calibration video">Video</a>
         <a href="src/research/rgbd-projection.jpg" data-photo aria-label="RGB-D notes on projecting pixels into 3D">RGB-D notes</a>
-        <a href="https://www.mathworks.com/help/robotics/ug/estimate-pose-of-fixed-camera-relative-to-robot-base.html">MATLAB example</a>
       </figcaption>
     </figure>
     <figure class="board">
@@ -321,7 +319,7 @@
   <div><h3>Matching object detections to stereo depth</h3>
     <p>The cup sits just beside the laptop screen. A small shift between the color and depth images could put a measurement on the wrong object.</p>
     <p>I compared the detection boxes in both views using DepthAI Viewer. The white marker shows a depth of 0.456 m at one pixel. The full view includes the 3D point cloud.</p>
-    <div class="resources"><a href="src/research/depthai.png" data-photo>Full DepthAI view</a><a href="https://docs.luxonis.com/software-v3/depthai/depthai-components/nodes/spatial_detection_network/">DepthAI documentation</a></div></div>
+    </div>
 </article>
 
 </section>
@@ -353,6 +351,10 @@
   </div>
 </div>
 </section>
+<figure id="graduation">
+  <video width="426" height="640" src="src/research/cap-toss.mp4" muted playsinline loop controls preload="auto" aria-label="Akhil tossing his graduation cap at UC Riverside"></video>
+  <figcaption>UC Riverside · Class of 2025</figcaption>
+</figure>
 <footer id="contact">
   <a href="mailto:akhiljoshi436@gmail.com">akhiljoshi436@gmail.com</a>
   <a href="https://linkedin.com/in/akhiljoshi255">LinkedIn</a>

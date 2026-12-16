@@ -209,3 +209,7 @@ body:has(dialog[open]){overflow:hidden}
   .calibration-views .resources{font-size:14px}
   .contact{font-size:14px;column-gap:6px;justify-content:space-between}
 }
+
+#graduation{width:min(100%,276px);margin:36px auto 0;text-align:center}
+#graduation video{display:block;width:100%;height:auto;max-height:none;cursor:auto}
+#graduation figcaption{margin-top:8px;font-size:14px}
